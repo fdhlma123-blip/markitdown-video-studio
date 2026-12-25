@@ -1,0 +1,20 @@
+name: markitdown-video
+on: {workflow_dispatch: {}}
+permissions: {contents: read}
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-noto-core
+      - run: pip install edge-tts playwright && playwright install --with-deps chromium
+      - run: python video-job/make.py
+      - uses: actions/upload-artifact@v4
+        id: up
+        if: always()
+        with: {name: markitdown-result, path: "video-job/out/*.mp4\nvideo-job/out/*.jpg\nvideo-job/out/*.json\nvideo-job/out/*.srt\nvideo-job/out/post.txt\n"}
+      - name: summary
+        if: always()
+        run: |
+          { echo "artifact: ${{ steps.up.outputs.artifact-url }}"; echo '```json'; cat video-job/out/qa.json || echo "no QA report, see the failed step"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"

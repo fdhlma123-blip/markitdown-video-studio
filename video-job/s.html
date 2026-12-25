@@ -1,0 +1,30 @@
+<html dir=rtl><meta charset=utf-8><style>
+body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#241a3d;color:#fff6dc;font-family:'Noto Sans Arabic','DejaVu Sans'}
+div{position:absolute;box-sizing:border-box}.s{inset:0;display:none}h{position:absolute;top:260px;left:90px;right:90px;text-align:center;font-size:74px;font-weight:bold;line-height:1.45}
+.f{width:250px;height:310px;border-radius:24px;background:#fff6dc;color:#241a3d;font:bold 54px 'Noto Sans Arabic','DejaVu Sans';display:flex;align-items:center;justify-content:center;direction:ltr}
+.w{left:90px;width:900px;border-radius:30px;padding:44px;direction:ltr;font:38px/1.9 'DejaVu Sans Mono';white-space:pre-wrap}
+</style>
+<div class=s id=a><h>ملفك مليء بالمعلومات…<br>والنموذج يراه فوضى؟</h><div id=chaos style="inset:0"></div></div>
+<div class=s id=b><h>MarkItDown<br>يحوّل ملفاتك إلى Markdown</h><div id=files></div><div id=md class=f style="left:390px;top:1150px;background:#ffc53d">.md</div></div>
+<div class=s id=c><h>سطر واحد في الطرفية</h><div class=w id=term style="top:650px;height:560px;background:#0e0a1c"></div><div id=cur style="width:60px;height:60px;border-radius:50%;background:#ff6b57"></div></div>
+<div class=s id=d><h>الجدول يبقى جدولاً<br><small style="font-size:44px">مثال توضيحي</small></h><div class=w style="top:720px;height:520px;background:#544a70">sales.xlsx
+Product Qty Price Pen 12 3 Book 5 20 Bag 2 45</div><div class=w id=after style="top:720px;height:520px;background:#fff6dc;color:#241a3d">| Product | Qty | Price |
+|---------|-----|-------|
+| Pen     | 12  | 3     |
+| Book    | 5   | 20    |
+| Bag     | 2   | 45    |</div></div>
+<div class=s id=e><h>الأداة مفتوحة المصدر<br>وبعض الميزات السحابية مدفوعة</h><div id=cta class=w dir=rtl style="top:850px;background:#ffc53d;color:#241a3d;text-align:center;font:bold 62px/1.6 'Noto Sans Arabic','DejaVu Sans';direction:rtl">أي ملف ستجرّبه أولاً؟<br><span dir=ltr style="font-size:38px">github.com/microsoft/markitdown</span></div></div>
+<script>
+const $=i=>document.getElementById(i),k=x=>Math.max(0,Math.min(1,x)),ease=x=>1-(1-k(x))**3;
+const cut=[0,4,10,17,24,30],ch=[];
+for(let i=0;i<60;i++){const d=document.createElement('div');d.textContent=['%PDF','�','<xml>','0x1F','Ø§','{ }','|||'][i%7];d.style.cssText=`font-size:${40+i%4*14}px;color:${i%5?'#9d8fc4':'#ff6b57'};direction:ltr`;$('chaos').append(d);ch.push(d)}
+const fs=['PDF','DOCX','XLSX','PPTX'].map((n,i)=>{const d=document.createElement('div');d.className='f';d.textContent=n;$('files').append(d);return d});
+window.seek=t=>{['a','b','c','d','e'].forEach((id,i)=>$(id).style.display=t>=cut[i]&&t<cut[i+1]?'block':'none');
+ch.forEach((d,i)=>{const p=ease(t/1.2);d.style.left=540+((i*173%900)-450)*p+Math.sin(t*3+i)*12+'px';d.style.top=1150+((i*311%900)-400)*p+'px';d.style.transform=`rotate(${(i*47%60-30)*p}deg)`});
+fs.forEach((d,i)=>{const s=t-4,a=ease((s-.2-i*.25)/.6),m=ease((s-2.5-i*.35)/.8);d.style.left=(120+i%2*590)*(1-m)+415*m+'px';d.style.top=(600+(i>1)*370+(1-a)*900)*(1-m)+1150*m+'px';d.style.transform=`scale(${a*(1-m*.8)})`;d.style.opacity=1-k((m-.8)*5)});
+$('md').style.transform=`scale(${ease((t-6.8)/.5)+.1*Math.sin(k((t-8.5)/.5)*3.14)})`;
+const cmd="$ pip install 'markitdown[all]'\n$ markitdown report.pdf -o report.md";$('term').textContent=cmd.slice(0,Math.floor(k((t-10.4)/4.2)*cmd.length))+'▌'+(t>15.6?'\n\n✓ report.md':'');
+const m=ease((t-14.4)/.9);$('cur').style.left=900-280*m+'px';$('cur').style.top=1450-500*m+'px';$('cur').style.transform=`scale(${t>15.3&&t<15.6?.6:1})`;
+$('after').style.clipPath=`inset(0 ${100-ease((t-19.3)/2)*100}% 0 0)`;
+$('cta').style.transform=`translateY(${(1-ease((t-25)/.7))*1100}px)`};
+</script></html>
